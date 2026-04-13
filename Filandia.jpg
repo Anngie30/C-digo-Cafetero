@@ -1,0 +1,162 @@
+/* Reset general */
+* {
+    margin: 0;                             /* Elimina márgenes por defecto */
+    padding: 0;                            /* Elimina relleno por defecto */
+    box-sizing: border-box;               /* Hace que el padding no afecte el ancho total */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente legible y moderna */
+  }
+
+:root {
+    --primary-red: #9A1014;
+    --off-white: #FFFDFD;
+    --forest-green: #529164;
+    --cream: #FBEED7;
+    --black: #000000;
+    --brown: #A07756;
+}
+  
+  /* Estilos del body */
+  body {
+    background-color: var(--cream);   /* Fondo claro del sitio */
+    color: var(--black);                  /* Texto negro para buena legibilidad */
+    line-height: 1.6;                      /* Espaciado de líneas */
+  }
+  
+  /* Encabezado */
+  header.site-header {
+    position: relative;
+    background: url('../img/Fondo.png') center/cover no-repeat;
+    color: rgb(255, 255, 255);
+    text-align: center;
+    padding: 2rem 1rem;
+    overflow: hidden;
+  }
+
+  header.site-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1;
+  }
+
+  header.site-header h1,
+  header.site-header p {
+    position: relative;
+    z-index: 2;
+  }
+  
+  header h1 {
+    font-size: 3rem;  /* Tamaño grande para destacar el título */
+    font-weight: bold; /* Texto grueso */
+    /* Efecto de brillo y sombra para que se vea bien sobre la imagen */
+    margin-bottom: 1rem; /* Espacio debajo del título */
+  }
+  
+  header p {
+    font-size: 1.4rem;  /* Tamaño medio para el subtítulo */
+    font-weight: 300;   /* Texto más delgado */
+    color: #fefefe;     /* Blanco casi puro */
+    text-shadow: 0 0 6px rgba(0,0,0,0.6); 
+    /* Sombra suave para facilitar la lectura */
+  }
+  
+    
+  /* Navegación */
+  .navbar-custom {
+    background-color: var(--primary-red) !important;
+  }
+  
+  .navbar-custom .navbar-brand,
+  .navbar-custom .nav-link {
+    color: var(--off-white) !important;
+  }
+
+  .navbar-custom .nav-link:hover,
+  .navbar-custom .nav-link.active {
+    color: var(--cream) !important;
+  }
+
+  .navbar-custom .navbar-nav {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .page-title {
+    background-color: transparent;
+    padding: 0rem 0;
+  }
+
+  .page-title h1 {
+    margin: 0;
+    color: var(--primary-red);
+  }
+  
+  /* Contenido principal */
+  main {
+    padding: 0rem 0;                       /* Espaciado superior e inferior */
+  }
+  
+  /* Aside lateral */
+  aside {
+    padding: 0;
+  }
+  
+  
+  /* Contenedores dentro de section */
+  section > div {
+    background-color: var(--cream);       /* Fondo cremoso */
+    padding: 1rem;                         /* Espaciado interno */
+    margin-bottom: 2rem;                  /* Separación inferior */
+    border-radius: 10px;                  /* Bordes redondeados */
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);/* Sombra ligera */
+  }
+  
+  /* Títulos */
+  h2 {
+    color: var(--primary-red);            /* Rojo fuerte */
+    text-align: center; /* Centra el texto horizontalmente */
+    margin-bottom: 2rem; /* Espacio debajo del título */                 /* Espacio debajo del título */
+  }
+
+  canvas {
+    width: 100% !important; /* El canvas ocupará el 100% del ancho disponible (con !important para sobrescribir cualquier otro estilo) */
+    height: auto !important; /* La altura se ajusta automáticamente según el ancho (mantiene proporción) */
+  }
+  
+  /* Pie de página */
+  footer {
+    background-color: var(--black);       /* Negro sólido para el pie */
+    color: var(--off-white);              /* Texto claro */
+    text-align: center;                    /* Centrado */
+    padding: 1rem;                         /* Espaciado interno */
+    margin-top: 2rem;                      /* Separación del contenido */
+  }
+
+/* Estilos para el resultado del cuestionario */
+#result {
+  text-align: center; /* Centra el texto del resultado */
+  font-size: 18px; /* Tamaño del texto */
+  margin-top: 30px; /* Espacio superior */
+  padding: 20px; /* Espaciado interno */
+  background: var(--cream); /* Fondo del resultado */
+  border-left: 5px solid var(--primary-red); /* Barra decorativa roja a la izquierda */
+  border-radius: 10px; /* Bordes redondeados */
+  opacity: 0; /* Oculto por defecto */
+  transform: translateY(20px); /* Posición inicial animada */
+  transition: all 0.4s ease; /* Transición suave */
+}
+
+#result.show {
+  opacity: 1; /* Aparece el resultado */
+  transform: translateY(0); /* Se mueve a su lugar */
+}
+
+/* Colores para diferentes niveles de resultado */
+.high { color: var(--forest-green); } /* Verde para alta puntuación */
+.medium { color: var(--brown); } /* Marrón para puntuación media */
+.low { color: var(--primary-red); } /* Rojo para puntuación baja */
+  
